@@ -80,14 +80,11 @@
       padding: 24px;
     }
 
-    .note {
-      background-color: #fdf2f8;
-      border-left: 4px solid #db2777;
-      padding: 12px 14px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      color: #831843;
-      margin-bottom: 22px;
+    .intro {
+      font-size: 0.93rem;
+      color: #4b5563;
+      margin-bottom: 20px;
+      text-align: center;
     }
 
     .field {
@@ -142,22 +139,34 @@
       opacity: 0.94;
     }
 
-    button:active {
-      transform: scale(0.99);
+    button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .error-msg {
+      display: none;
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
     }
 
     .confirmation {
       display: none;
       background-color: #fdf2f8;
       border: 1px solid #f9a8d4;
-      color: #4b5563;
-      padding: 22px;
+      color: #374151;
+      padding: 24px 20px;
       border-radius: 12px;
       text-align: center;
     }
 
     .confirmation h2 {
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       color: #be185d;
       margin-bottom: 8px;
     }
@@ -227,24 +236,28 @@
     </header>
 
     <main>
-      <div class="note">
-        <strong>Version test :</strong> cette page permet de tester la préinscription en ligne. Les données saisies ne sont pas encore transmises au secrétariat.
-      </div>
+      <p class="intro">
+        Remplissez ce formulaire pour inscrire votre enfant. Notre équipe vous contactera rapidement pour finaliser le dossier.
+      </p>
 
-      <form id="inscriptionForm">
+      <div id="errorMsg" class="error-msg"></div>
+
+      <form id="inscriptionForm" action="https://formspree.io/f/xnpvgqzo" method="POST">
+        <input type="hidden" name="_subject" value="Nouvelle préinscription – Institut Smyrna">
+
         <div class="field">
           <label for="eleve">Nom complet de l'élève *</label>
-          <input type="text" id="eleve" name="eleve" placeholder="Ex. : Jean-Marc Pierre" required>
+          <input type="text" id="eleve" name="Nom_Eleve" placeholder="Ex. : Jean-Marc Pierre" required>
         </div>
 
         <div class="field">
           <label for="naissance">Date de naissance *</label>
-          <input type="date" id="naissance" name="naissance" required>
+          <input type="date" id="naissance" name="Date_Naissance" required>
         </div>
 
         <div class="field">
           <label for="niveau">Classe souhaitée *</label>
-          <select id="niveau" name="niveau" required>
+          <select id="niveau" name="Classe" required>
             <option value="">-- Choisir une classe --</option>
             <option value="Préscolaire">Préscolaire</option>
             <optgroup label="1er et 2e cycle fondamental">
@@ -265,31 +278,31 @@
 
         <div class="field">
           <label for="parent">Nom du parent ou tuteur *</label>
-          <input type="text" id="parent" name="parent" placeholder="Ex. : Marie Pierre" required>
+          <input type="text" id="parent" name="Nom_Parent" placeholder="Ex. : Marie Pierre" required>
         </div>
 
         <div class="field">
           <label for="telephone">Téléphone *</label>
-          <input type="tel" id="telephone" name="telephone" placeholder="Ex. : 3712-0000" required>
+          <input type="tel" id="telephone" name="Telephone" placeholder="Ex. : 3712-0000" required>
         </div>
 
         <div class="field">
           <label for="email">Courriel (facultatif)</label>
-          <input type="email" id="email" name="email" placeholder="Ex. : parent@gmail.com">
+          <input type="email" id="email" name="Email" placeholder="Ex. : parent@gmail.com">
         </div>
 
         <div class="field">
           <label for="message">Message ou précision (facultatif)</label>
-          <textarea id="message" name="message" placeholder="Questions, école précédente ou besoins particuliers..."></textarea>
+          <textarea id="message" name="Message" placeholder="Questions, école précédente ou besoins particuliers..."></textarea>
         </div>
 
-        <button type="submit">Envoyer la préinscription</button>
+        <button type="submit" id="submitBtn">Envoyer la préinscription</button>
       </form>
 
       <div id="confirmation" class="confirmation">
-        <h2>Préinscription enregistrée (test)</h2>
+        <h2>Préinscription envoyée !</h2>
         <p id="confirmationText"></p>
-        <button type="button" id="resetBtn">Faire un autre test</button>
+        <button type="button" id="resetBtn">Inscrire un autre élève</button>
       </div>
     </main>
 
@@ -313,27 +326,53 @@
 
   <script>
     const form = document.getElementById("inscriptionForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const errorMsg = document.getElementById("errorMsg");
     const confirmation = document.getElementById("confirmation");
     const confirmationText = document.getElementById("confirmationText");
     const resetBtn = document.getElementById("resetBtn");
 
-    form.addEventListener("submit", function (event) {
+    form.addEventListener("submit", async function (event) {
       event.preventDefault();
+      errorMsg.style.display = "none";
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Envoi en cours...";
 
       const eleve = document.getElementById("eleve").value.trim();
       const niveau = document.getElementById("niveau").value;
       const parent = document.getElementById("parent").value.trim();
 
-      confirmationText.textContent =
-        "Merci " + parent + " ! La demande de préinscription (test) pour " +
-        eleve + " en " + niveau + " a bien été simulée à l'Institut Smyrna.";
+      try {
+        const response = await fetch(form.action, {
+          method: form.method,
+          body: new FormData(form),
+          headers: {
+            Accept: "application/json"
+          }
+        });
 
-      form.style.display = "none";
-      confirmation.style.display = "block";
+        if (response.ok) {
+          confirmationText.textContent =
+            "Merci " + parent + " ! La demande de préinscription pour " +
+            eleve + " (" + niveau + ") a bien été transmise à l'Institut Smyrna. Nous vous contacterons bientôt.";
+          form.style.display = "none";
+          confirmation.style.display = "block";
+        } else {
+          errorMsg.textContent = "Une erreur s'est produite lors de l'envoi. Veuillez réessayer ou nous appeler au 3712-7899.";
+          errorMsg.style.display = "block";
+        }
+      } catch (error) {
+        errorMsg.textContent = "Impossible d'envoyer le formulaire pour le moment. Vérifiez votre connexion Internet et réessayez.";
+        errorMsg.style.display = "block";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Envoyer la préinscription";
+      }
     });
 
     resetBtn.addEventListener("click", function () {
       form.reset();
+      errorMsg.style.display = "none";
       confirmation.style.display = "none";
       form.style.display = "block";
     });
