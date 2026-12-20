@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscription en ligne – Notre École</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f4f7fb;
+      color: #1f2937;
+      line-height: 1.5;
+      padding: 24px 16px;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      color: #ffffff;
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    main {
+      padding: 24px;
+    }
+
+    .note {
+      background-color: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: #1e40af;
+      margin-bottom: 20px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: #374151;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #1d4ed8;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    button:hover {
+      background-color: #1e40af;
+    }
+
+    .confirmation {
+      display: none;
+      background-color: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .confirmation h2 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .confirmation p {
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .confirmation button {
+      width: auto;
+      padding: 10px 18px;
+      background-color: #059669;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px 24px 24px;
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Notre École</h1>
+      <p>Formulaire de préinscription en ligne</p>
+    </header>
+
+    <main>
+      <div class="note">
+        <strong>Version test :</strong> cette page permet de tester l'inscription en ligne. Les données saisies ici ne sont pas encore envoyées à un serveur.
+      </div>
+
+      <form id="inscriptionForm">
+        <div class="field">
+          <label for="eleve">Nom complet de l'élève *</label>
+          <input type="text" id="eleve" name="eleve" placeholder="Ex. : Marie Tremblay" required>
+        </div>
+
+        <div class="field">
+          <label for="naissance">Date de naissance *</label>
+          <input type="date" id="naissance" name="naissance" required>
+        </div>
+
+        <div class="field">
+          <label for="niveau">Niveau / classe souhaitée *</label>
+          <select id="niveau" name="niveau" required>
+            <option value="">-- Choisir un niveau --</option>
+            <option value="Maternelle">Maternelle</option>
+            <option value="Primaire">Primaire</option>
+            <option value="Secondaire">Secondaire</option>
+            <option value="Autre">Autre</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="parent">Nom du parent ou tuteur *</label>
+          <input type="text" id="parent" name="parent" placeholder="Ex. : Jean Tremblay" required>
+        </div>
+
+        <div class="field">
+          <label for="telephone">Téléphone *</label>
+          <input type="tel" id="telephone" name="telephone" placeholder="Ex. : 819-555-0123" required>
+        </div>
+
+        <div class="field">
+          <label for="email">Courriel (facultatif)</label>
+          <input type="email" id="email" name="email" placeholder="Ex. : parent@exemple.com">
+        </div>
+
+        <div class="field">
+          <label for="message">Message ou précision (facultatif)</label>
+          <textarea id="message" name="message" placeholder="Questions ou besoins particuliers..."></textarea>
+        </div>
+
+        <button type="submit">Envoyer la préinscription</button>
+      </form>
+
+      <div id="confirmation" class="confirmation">
+        <h2>Préinscription enregistrée (test)</h2>
+        <p id="confirmationText"></p>
+        <button type="button" id="resetBtn">Faire un autre test</button>
+      </div>
+    </main>
+
+    <footer>
+      © 2026 Notre École – Page de test publiée sur GitHub Pages
+    </footer>
+  </div>
+
+  <script>
+    const form = document.getElementById("inscriptionForm");
+    const confirmation = document.getElementById("confirmation");
+    const confirmationText = document.getElementById("confirmationText");
+    const resetBtn = document.getElementById("resetBtn");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const eleve = document.getElementById("eleve").value.trim();
+      const niveau = document.getElementById("niveau").value;
+      const parent = document.getElementById("parent").value.trim();
+
+      confirmationText.textContent =
+        "Merci " + parent + " ! La demande test pour " + eleve +
+        " (" + niveau + ") a bien été simulée.";
+
+      form.style.display = "none";
+      confirmation.style.display = "block";
+    });
+
+    resetBtn.addEventListener("click", function () {
+      form.reset();
+      confirmation.style.display = "none";
+      form.style.display = "block";
+    });
+  </script>
+</body>
+</html>
